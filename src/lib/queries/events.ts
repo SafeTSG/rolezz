@@ -104,7 +104,12 @@ export async function getPublishedEvents(
     }
   }
   if (filters.q) {
-    const q = filters.q.replace(/[,()]/g, " ").trim();
+    // Remove controles do PostgREST (,()) e curingas do ilike (% _ * \) →
+    // busca literal, sem injeção de condição nem surpresa de wildcard.
+    const q = filters.q
+      .replace(/[,()%_*\\]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
     if (q) {
       query = query.or(
         `title.ilike.%${q}%,city.ilike.%${q}%,venue_name.ilike.%${q}%`,

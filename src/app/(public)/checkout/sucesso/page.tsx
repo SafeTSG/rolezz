@@ -3,7 +3,7 @@ import QRCode from "qrcode";
 import { CheckCircle2, Loader2, TicketX } from "lucide-react";
 import { PollRefresh } from "@/components/checkout/poll-refresh";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { formatEventDate } from "@/lib/format";
+import { formatEventDate, maskCPF } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -147,7 +147,7 @@ export default async function CheckoutSucessoPage({
               {t.attendee_name && (
                 <p className="truncate text-sm">
                   {t.attendee_name}
-                  {t.attendee_document ? ` · ${t.attendee_document}` : ""}
+                  {t.attendee_document ? ` · ${maskCPF(t.attendee_document)}` : ""}
                 </p>
               )}
               <p className="truncate font-mono text-xs text-muted-foreground">

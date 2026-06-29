@@ -62,6 +62,13 @@ export function isValidCPF(value: string): boolean {
   return check === Number(cpf[10]);
 }
 
+/** Mascara um CPF para exibição pública: 123.***.***-01 (não vaza o número). */
+export function maskCPF(value: string | null | undefined): string {
+  const cpf = onlyDigits(value ?? "");
+  if (cpf.length !== 11) return value ?? "";
+  return `${cpf.slice(0, 3)}.***.***-${cpf.slice(9)}`;
+}
+
 /** Formata um CNPJ enquanto digita: 00.000.000/0000-00 */
 export function formatCNPJ(value: string): string {
   return onlyDigits(value)

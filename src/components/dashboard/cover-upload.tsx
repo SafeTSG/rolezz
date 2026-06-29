@@ -6,6 +6,13 @@ import { createClient } from "@/lib/supabase/client";
 
 const BUCKET = "event-covers";
 const MAX_MB = 5;
+// Allowlist de imagens rasterizadas (SVG fica de fora — vetor de XSS).
+const ALLOWED_IMAGE: Record<string, string> = {
+  "image/png": "png",
+  "image/jpeg": "jpg",
+  "image/webp": "webp",
+  "image/gif": "gif",
+};
 
 export function CoverUpload({
   name = "coverImageUrl",
@@ -26,8 +33,9 @@ export function CoverUpload({
     if (!file) return;
     setError(null);
 
-    if (!file.type.startsWith("image/")) {
-      setError("Selecione um arquivo de imagem.");
+    const ext = ALLOWED_IMAGE[file.type];
+    if (!ext) {
+      setError("Use uma imagem PNG, JPG, WEBP ou GIF.");
       return;
     }
     if (file.size > MAX_MB * 1024 * 1024) {
@@ -46,12 +54,15 @@ export function CoverUpload({
         return;
       }
 
-      const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
       const path = `${user.id}/${crypto.randomUUID()}.${ext}`;
 
       const { error: upErr } = await supabase.storage
         .from(BUCKET)
-        .upload(path, file, { cacheControl: "3600", upsert: false });
+        .upload(path, file, {
+          cacheControl: "3600",
+          upsert: false,
+          contentType: file.type,
+        });
       if (upErr) {
         setError("Falha no upload. Tente novamente.");
         return;
