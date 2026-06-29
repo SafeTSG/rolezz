@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__visualize__show_widget",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\('Path','Machine'\\) + ';' + [System.Environment]::GetEnvironmentVariable\\('Path','User'\\); npx tsc --noEmit; \"EXIT=$LASTEXITCODE\")",
+      "PowerShell($env:PATH = [Environment]::GetEnvironmentVariable\\('PATH','Machine'\\) + ';' + [Environment]::GetEnvironmentVariable\\('PATH','User'\\); cmd /c \"npx tsc --noEmit\"; \"EXIT=$LASTEXITCODE\")",
+      "PowerShell($env:PATH = [Environment]::GetEnvironmentVariable\\('PATH','Machine'\\) + ';' + [Environment]::GetEnvironmentVariable\\('PATH','User'\\); cmd /c \"vercel --prod --yes 2>&1\"; \"EXIT=$LASTEXITCODE\")",
+      "mcp__Claude_Preview__preview_start"
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Rolezz — tema (paleta violeta / magenta · vibe noturna)
+   Tokens compatíveis com shadcn/ui (Tailwind v4).
+   ============================================================ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --shadow-soft: 0 1px 2px rgba(46, 16, 101, 0.05),
+    0 8px 24px -8px rgba(124, 58, 237, 0.18);
+  --shadow-card: 0 1px 3px rgba(46, 16, 101, 0.06),
+    0 1px 2px rgba(46, 16, 101, 0.04);
+  --shadow-pop: 0 4px 12px -2px rgba(124, 58, 237, 0.14),
+    0 16px 40px -12px rgba(124, 58, 237, 0.28);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  --radius: 0.9rem;
+
+  --background: #ffffff;
+  --foreground: #1a1430;
+
+  --card: #ffffff;
+  --card-foreground: #1a1430;
+
+  --popover: #ffffff;
+  --popover-foreground: #1a1430;
+
+  /* Violeta — energia / noite / rolê */
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --primary-foreground: #faf5ff;
+
+  --secondary: #f5f3fb;
+  --secondary-foreground: #1a1430;
+
+  --muted: #f5f4f9;
+  --muted-foreground: #6b6480;
+
+  --accent: #f5f3ff;
+  --accent-foreground: #6d28d9;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #f8fafc;
+
+  --border: #eae9f4;
+  --input: #e3e0ef;
+  --ring: #7c3aed;
+}
+
+.dark {
+  --background: #0e0a1a;
+  --foreground: #f6f3ff;
+
+  --card: #171327;
+  --card-foreground: #f6f3ff;
+
+  --popover: #171327;
+  --popover-foreground: #f6f3ff;
+
+  --primary: #a78bfa;
+  --primary-hover: #c4b5fd;
+  --primary-foreground: #1e1b3a;
+
+  --secondary: #241d3b;
+  --secondary-foreground: #f6f3ff;
+
+  --muted: #1e1833;
+  --muted-foreground: #a99fc4;
+
+  --accent: #2e1065;
+  --accent-foreground: #ede9fe;
+
+  --destructive: #f87171;
+  --destructive-foreground: #0e0a1a;
+
+  --border: #2a2342;
+  --input: #2a2342;
+  --ring: #a78bfa;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background-color: #ede9fe;
+    color: #6d28d9;
+  }
+
+  .legal h2 {
+    margin-top: 1.75rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .legal h3 {
+    margin-top: 1rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .legal ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .legal li {
+    margin-top: 0.25rem;
+  }
+  .legal a {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+  .legal strong {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+}
